@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Dashboard | Campus Lost &amp; Found Portal</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header" id="site-header"></header>
+
+    <main class="container">
+      <div class="section-header">
+        <div>
+          <h1>User Dashboard</h1>
+          <p id="dashboard-welcome" style="margin:0.2rem 0 0;color:var(--text-soft);font-size:0.92rem;">
+            Manage your reported items and recovery claims
+          </p>
+        </div>
+        <a href="/report.html" class="btn btn-primary">+ Report New Item</a>
+      </div>
+
+      <div id="dashboard-alert"></div>
+
+      <section class="stats-row" style="grid-template-columns:repeat(4,minmax(0,1fr));" id="user-stats">
+        <div class="stat-card">
+          <div class="stat-label">My Listings</div>
+          <div class="stat-value" id="u-stat-items">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Incoming Claims</div>
+          <div class="stat-value" id="u-stat-received">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Submitted Claims</div>
+          <div class="stat-value" id="u-stat-submitted">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Resolved Items</div>
+          <div class="stat-value" id="u-stat-resolved">0</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="my-items">My Reported Items</button>
+          <button type="button" class="tab-btn" data-tab="received-claims">Claims Received</button>
+          <button type="button" class="tab-btn" data-tab="submitted-claims">My Submitted Claims</button>
+        </div>
+
+        <div id="tab-my-items"></div>
+        <div id="tab-received-claims" class="hidden"></div>
+        <div id="tab-submitted-claims" class="hidden"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="site-footer"></footer>
+
+    <script type="module" src="/js/pages/dashboard.js"></script>
+  </body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Report Item | Campus Lost &amp; Found Portal</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header" id="site-header"></header>
+
+    <main class="container">
+      <div class="form-wrapper">
+        <section class="panel">
+          <div class="section-header">
+            <h1 id="report-page-title">Report Lost or Found Item</h1>
+            <a href="/index.html" class="btn btn-outline btn-sm">Back to Listings</a>
+          </div>
+
+          <div id="report-alert"></div>
+
+          <form id="report-form" enctype="multipart/form-data" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="type">Report Type *</label>
+                <select id="type" name="type" required>
+                  <option value="lost">Lost Item (I lost something)</option>
+                  <option value="found">Found Item (I found something)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="category">Category *</label>
+                <select id="category" name="category" required></select>
+              </div>
+
+              <div class="field full">
+                <label for="title">Item Name / Title *</label>
+                <input
+                  type="text"
+                  id="title"
+                  name="title"
+                  required
+                  minlength="3"
+                  maxlength="120"
+                  placeholder="e.g. Black Logitech Wireless Mouse"
+                />
+              </div>
+
+              <div class="field">
+                <label for="location">Campus Location *</label>
+                <input
+                  type="text"
+                  id="location"
+                  name="location"
+                  list="campus-locations-list"
+                  required
+                  placeholder="Select or type exact room/area"
+                />
+                <datalist id="campus-locations-list"></datalist>
+              </div>
+
+              <div class="field">
+                <label for="item_date">Date Lost / Found *</label>
+                <input type="date" id="item_date" name="item_date" required />
+              </div>
+
+              <div class="field full">
+                <label for="description">Detailed Description *</label>
+                <textarea
+                  id="description"
+                  name="description"
+                  required
+                  minlength="10"
+                  maxlength="1000"
+                  placeholder="Describe color, brand, distinguishing marks, stickers, or where exactly it was seen..."
+                ></textarea>
+              </div>
+
+              <div class="field">
+                <label for="image">Upload Optional Photo (JPG/PNG/WebP, max 3MB)</label>
+                <input
+                  type="file"
+                  id="image"
+                  name="image"
+                  accept="image/jpeg,image/png,image/webp,image/gif"
+                />
+              </div>
+
+              <div class="field">
+                <label for="image_url">Or Optional Image URL</label>
+                <input
+                  type="url"
+                  id="image_url"
+                  name="image_url"
+                  placeholder="https://example.com/item.jpg"
+                />
+              </div>
+
+              <div class="field full hidden" id="image-preview-wrap">
+                <label>Image Preview</label>
+                <img id="image-preview" class="image-preview" alt="Selected item preview" />
+              </div>
+
+              <div class="field full" style="display:flex;gap:0.75rem;flex-direction:row;margin-top:0.5rem;">
+                <button type="submit" class="btn btn-primary" id="report-submit-btn">
+                  Submit Report
+                </button>
+                <a href="/dashboard.html" class="btn btn-outline">Cancel</a>
+              </div>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer" id="site-footer"></footer>
+
+    <script type="module" src="/js/pages/report.js"></script>
+  </body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campus Lost &amp; Found Portal | Sai University</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header" id="site-header"></header>
+
+    <main class="container">
+      <section class="hero" aria-label="Portal Overview">
+        <div>
+          <span class="hero-eyebrow">Sai University · Campus Recovery Desk</span>
+          <h1>Reuniting Students With Lost Belongings</h1>
+          <p>
+            Report lost or found items across campus, filter by building or category, submit ownership claims, and track recovery status in real time.
+          </p>
+          <div class="hero-actions">
+            <a href="/report.html?type=lost" class="btn btn-amber">Report Lost Item</a>
+            <a href="/report.html?type=found" class="btn btn-emerald">Report Found Item</a>
+            <a href="#listings-section" class="btn btn-hero-outline">Search Listings</a>
+          </div>
+        </div>
+        <div class="hero-stats" id="hero-stats">
+          <div class="hero-stat-card">
+            <div class="hero-stat-value" id="stat-total">—</div>
+            <div class="hero-stat-label">Total Reported Items</div>
+          </div>
+          <div class="hero-stat-card">
+            <div class="hero-stat-value" id="stat-lost">—</div>
+            <div class="hero-stat-label">Active Lost Reports</div>
+          </div>
+          <div class="hero-stat-card">
+            <div class="hero-stat-value" id="stat-found">—</div>
+            <div class="hero-stat-label">Found Items Listed</div>
+          </div>
+          <div class="hero-stat-card">
+            <div class="hero-stat-value" id="stat-resolved">—</div>
+            <div class="hero-stat-label">Claimed / Resolved</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="listings-section" aria-label="Search and Filter Listings">
+        <div class="section-header">
+          <h2>Recent Campus Listings</h2>
+          <span id="results-count" style="font-size:0.88rem;color:var(--text-soft);">Loading items...</span>
+        </div>
+
+        <form id="filter-form" class="filter-bar">
+          <div class="field">
+            <label for="filter-q">Keyword Search</label>
+            <input
+              type="search"
+              id="filter-q"
+              name="q"
+              placeholder="Search charger, ID card, library, Sony..."
+            />
+          </div>
+          <div class="field">
+            <label for="filter-type">Listing Type</label>
+            <select id="filter-type" name="type">
+              <option value="">All Types</option>
+              <option value="lost">Lost</option>
+              <option value="found">Found</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-category">Category</label>
+            <select id="filter-category" name="category">
+              <option value="">All Categories</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-location">Campus Location</label>
+            <select id="filter-location" name="location">
+              <option value="">All Locations</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-status">Status</label>
+            <select id="filter-status" name="status">
+              <option value="">All Statuses</option>
+              <option value="open">Open</option>
+              <option value="claimed">Claimed</option>
+              <option value="resolved">Resolved</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="filter-sort">Sort Order</label>
+            <select id="filter-sort" name="sort">
+              <option value="newest">Newest Date</option>
+              <option value="oldest">Oldest Date</option>
+              <option value="recent_created">Recently Posted</option>
+            </select>
+          </div>
+        </form>
+
+        <div style="display:flex;justify-content:flex-end;margin:-0.6rem 0 1.1rem;">
+          <button type="button" id="reset-filters-btn" class="btn btn-outline btn-sm">
+            Reset Filters
+          </button>
+        </div>
+
+        <div id="items-alert"></div>
+        <div id="items-grid" class="items-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="site-footer"></footer>
+
+    <script type="module" src="/js/pages/home.js"></script>
+  </body>
+</html>

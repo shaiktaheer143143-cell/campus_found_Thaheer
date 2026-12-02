@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register | Campus Lost &amp; Found Portal</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header" id="site-header"></header>
+
+    <main class="container">
+      <div class="auth-wrapper">
+        <section class="panel">
+          <div class="section-header">
+            <h1>Create Student Account</h1>
+          </div>
+          <div id="register-alert"></div>
+          <form id="register-form" novalidate>
+            <div class="field" style="margin-bottom:0.85rem;">
+              <label for="name">Full Name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                required
+                minlength="2"
+                placeholder="e.g. Ananya Krishnan"
+              />
+            </div>
+            <div class="field" style="margin-bottom:0.85rem;">
+              <label for="email">University Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                placeholder="ananya@saiuniversity.edu.in"
+              />
+            </div>
+            <div class="field" style="margin-bottom:0.85rem;">
+              <label for="student_id">Student ID / Roll Number</label>
+              <input
+                type="text"
+                id="student_id"
+                name="student_id"
+                placeholder="e.g. SCDS2026045"
+              />
+            </div>
+            <div class="field" style="margin-bottom:0.85rem;">
+              <label for="password">Password (min 6 characters)</label>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                required
+                minlength="6"
+                placeholder="Create a secure password"
+              />
+            </div>
+            <div class="field" style="margin-bottom:1.15rem;">
+              <label for="confirm_password">Confirm Password</label>
+              <input
+                type="password"
+                id="confirm_password"
+                name="confirm_password"
+                required
+                minlength="6"
+                placeholder="Re-enter password"
+              />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;" id="register-submit">
+              Register Account
+            </button>
+          </form>
+
+          <p style="margin:1rem 0 0;font-size:0.9rem;color:var(--text-muted);text-align:center;">
+            Already registered? <a href="/login.html">Sign in here</a>
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer" id="site-footer"></footer>
+
+    <script type="module" src="/js/pages/register.js"></script>
+  </body>
+</html>
